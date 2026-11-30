@@ -18,7 +18,7 @@ export const useAuth = () => {
         }
     }
 
-    const handleRegiter = async ({username, email, password}) => {
+    const handleRegister = async ({username, email, password}) => {
         setLoading(true)
         const data = await register({username, email, password})
         try {
@@ -55,5 +55,5 @@ export const useAuth = () => {
     
     }, [])
 
-    return ({user, loading, handleLogin, handleLogout, handleRegiter})
+    return {user, loading, handleLogin, handleLogout, handleRegister}
 }

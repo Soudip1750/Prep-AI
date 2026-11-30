@@ -7,7 +7,7 @@ async function authUser(req, res, next) {
 
     // If there is no token then no token provided messsage is shown.
     if(!token) {
-        res.status(401).json({
+        return res.status(401).json({
             message: "Token is not provided."
         })
     }
@@ -16,7 +16,7 @@ async function authUser(req, res, next) {
     const isTokenBlacklisted = await tokenBlacklistModel.findOne({token})
 
     if(isTokenBlacklisted) {
-        res.status(400).json({
+        return res.status(400).json({
             message: "Token is already blacklisted."
         })
     }
@@ -31,7 +31,7 @@ async function authUser(req, res, next) {
 
     } catch(err) {
         // If the token is not valid or expired.
-        res.status(401).json({
+        return res.status(401).json({
             message: "Invalid token information."
         })
     }

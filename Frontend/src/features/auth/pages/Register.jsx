@@ -6,7 +6,7 @@ import {useNavigate} from 'react-router'
 
 const Register = () => {
   const navigate = useNavigate()
-  const [loading, handleRegister] = useAuth()
+  const {loading, handleRegister} = useAuth()
 
   const [username, setUsername] = useState("")
   const [email, setEmail] = useState("")
