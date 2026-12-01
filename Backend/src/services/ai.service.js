@@ -1,6 +1,6 @@
 const { GoogleGenAI } =  require("@google/genai");
 const {z} = require("zod");
-const {zodToJsonSchema} = require("zod-to-json-schema");
+
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_GENAI_API_KEY
@@ -124,7 +124,7 @@ const interviewReportJsonSchema = {
     // const client = new GoogleGenAI({})
     
     const interaction = await ai.interactions.create({
-        model: "gemini-4-hydrogen",
+        model: "gemini-3.5-flash-lite",
         input: prompt,
         response_format: {
             type: 'text',
