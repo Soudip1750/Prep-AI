@@ -50,7 +50,7 @@ const skillGapSchema = new mongoose.Schema({
         type: String,
         required: [true, "Skill is required"]
     },
-    sevearity: {
+    severity: {
         type: String,
         emnu: ["low", "medium", "high"],
         required: [true, "Severity is required"]
@@ -90,10 +90,14 @@ const interviewReportSchema = new mongoose.Schema({
         max: 100,
         min: 0,
     },
-    technicalQuestion: [technicalQuestionSchema],
-    behavioralQuestion: [behavioralQuestionSchema],
-    skillGap: [skillGapSchema],
-    preprationPlanSchema: [preprationPlanSchema]
+    technicalQuestions: [technicalQuestionSchema],
+    behavioralQuestions: [behavioralQuestionSchema],
+    skillGaps: [skillGapSchema],
+    preparationPlan: [preprationPlanSchema],
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "users"
+    }
 }, {
     timestamps: true
 })
