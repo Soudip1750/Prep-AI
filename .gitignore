@@ -3,6 +3,8 @@ node_modules/
 node_modules
 **/node_modules/
 **/node_modules
+.cache/
+**/.cache/
 
 # Environment variables
 .env
