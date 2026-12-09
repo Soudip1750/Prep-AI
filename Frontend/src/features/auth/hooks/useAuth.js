@@ -33,11 +33,12 @@ export const useAuth = () => {
 
     const handleLogout = async () => {
         setLoading(true)
-        const data = await logout()
         try {
-            setUser(data.user)
+            const data = await logout()
+            setUser(data?.user ?? null)
         } catch (err) {
-            console.log(err.data)
+            console.log(err)
+            setUser(null)
         }
         finally {
             setLoading(false)
