@@ -1,0 +1,40 @@
+.brand-logo {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: transform 150ms ease-out, opacity 150ms ease-out;
+
+  @media (min-width: 768px) {
+    top: 1.5rem;
+    left: 1.5rem;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #80d5cb;
+  }
+
+  &__img {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid #3e4947;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+
+    @media (min-width: 768px) {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+}
