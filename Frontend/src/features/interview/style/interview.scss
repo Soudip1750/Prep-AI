@@ -28,9 +28,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem 1rem;
+  padding: 4.5rem 1rem 1.5rem;
 
   @media (min-width: 768px) {
+    padding: 5rem 1.5rem 2.5rem;
+  }
+
+  @media (min-width: 1440px) {
     padding: 2.5rem 1.5rem;
   }
 
@@ -57,7 +61,8 @@
     padding: 1.5rem 1rem;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    justify-content: space-between;
+    gap: 1.5rem;
     border-bottom: 1px solid var(--outline-variant);
 
     @media (min-width: 1024px) {
@@ -65,6 +70,104 @@
       border-bottom: none;
       border-right: 1px solid var(--outline-variant);
     }
+  }
+
+  &__nav-top {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5625rem 0.875rem;
+    border-radius: 10px;
+    border: 1px solid var(--outline-variant);
+    background-color: var(--bg-container);
+    color: var(--on-surface-variant);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 150ms ease-out, color 150ms ease-out,
+      background-color 150ms ease-out;
+
+    &:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: rgba(48, 78, 75, 0.25);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+  }
+
+  &__back-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  &__nav-footer {
+    padding-top: 1rem;
+    border-top: 1px solid var(--outline-variant);
+  }
+
+  &__pdf-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    font-family: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    transition: background-color 150ms ease-out, color 150ms ease-out,
+      opacity 150ms ease-out;
+
+    &:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--bg-container-low), 0 0 0 4px var(--primary);
+    }
+  }
+
+  &__pdf-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
   }
 
   &__sidebar-label {
