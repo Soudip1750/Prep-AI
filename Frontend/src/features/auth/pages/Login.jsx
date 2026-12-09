@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import "../auth.form.scss";
 import { useAuth } from "../hooks/useAuth";
+import Loader from "../../../components/Loader";
 
 const Login = () => {
   const { loading, handleLogin } = useAuth();
@@ -18,23 +19,10 @@ const Login = () => {
 
   if (loading) {
     return (
-      <main className="auth">
-        <div className="auth__loading" role="status" aria-live="polite">
-          <svg
-            className="auth__loading-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-          </svg>
-          <span>The page is loading...</span>
-        </div>
-      </main>
+      <Loader
+        message="Signing you in..."
+        subtext="Preparing your interview workspace"
+      />
     );
   }
 

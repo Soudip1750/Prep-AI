@@ -1,7 +1,9 @@
 import React, { useState, useRef } from "react";
 import "../style/home.scss";
 import { useInterview } from "../hooks/useInterview";
+import { useAuth } from "../../auth/hooks/useAuth";
 import { useNavigate } from "react-router";
+import Loader from "../../../components/Loader";
 
 const MAX_JOB_DESC_LENGTH = 5000;
 
@@ -9,6 +11,7 @@ const Home = () => {
   const navigate = useNavigate();
 
   const { loading, generateReport, reports } = useInterview();
+  const { handleLogout } = useAuth();
   const [jobDescription, setJobDescription] = useState("");
   const [selfDescription, setSelfDescription] = useState("");
   const resumeInputRef = useRef();
@@ -26,16 +29,45 @@ const Home = () => {
     }
   };
 
+  const onLogout = async () => {
+    await handleLogout();
+    navigate("/login");
+  };
+
   if (loading) {
     return (
-      <main className="home">
-        <h1>Loading your interview plan.</h1>
-      </main>
+      <Loader
+        message="Loading your interview plan..."
+        subtext="Analyzing requirements and fetching your recent plans"
+      />
     );
   }
 
   return (
     <main className="home">
+      <button
+        type="button"
+        className="home__logout-btn"
+        onClick={onLogout}
+        aria-label="Logout"
+      >
+        <svg
+          className="home__logout-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        <span>Logout</span>
+      </button>
+
       <header className="home__header">
         <h1 className="home__title">
           Create Your Custom{" "}

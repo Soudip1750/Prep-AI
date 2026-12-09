@@ -1,6 +1,8 @@
 import React, { useState } from "react";
+import { useParams, useNavigate } from "react-router";
 import "../style/interview.scss";
 import { useInterview } from "../hooks/useInterview";
+import Loader from "../../../components/Loader";
 
 
 
@@ -28,12 +30,45 @@ const getSeverityClass = (severity) => {
 function Interview() {
   const [activeSection, setActiveSection] = useState("technical");
   const [openQuestionKey, setOpenQuestionKey] = useState(null);
-  const { report, loading } = useInterview();
+  const { interviewId } = useParams();
+  const navigate = useNavigate();
+  const { report, loading, getResumePdf } = useInterview();
 
-  if (loading || !report) {
+  if (loading && !report) {
+    return (
+      <Loader
+        message="Loading your interview report..."
+        subtext="Fetching questions, skill gaps, and preparation road map"
+      />
+    );
+  }
+
+  if (!report) {
     return (
       <main className="interview">
-        <h1>Loading your interview report...</h1>
+        <div className="interview__empty">
+          <h1>Interview report not found.</h1>
+          <button
+            type="button"
+            className="interview__back-btn"
+            onClick={() => navigate("/")}
+          >
+            <svg
+              className="interview__back-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span>Back to Home</span>
+          </button>
+        </div>
       </main>
     );
   }
@@ -212,29 +247,87 @@ function Interview() {
 
   return (
     <main className="interview">
+      {loading && (
+        <Loader
+          overlay
+          message="Generating your resume PDF..."
+          subtext="Tailoring a one-page ATS-friendly resume for this role"
+        />
+      )}
       <section className="interview__card" aria-label="Interview Preparation">
         {/* Left Navigation Sidebar */}
         <aside className="interview__nav" aria-label="Report sections">
-          <span className="interview__sidebar-label">Sections</span>
-          <nav className="interview__nav-list">
-            {SECTIONS.map((section) => {
-              const isActive = activeSection === section.id;
-              return (
-                <button
-                  key={section.id}
-                  type="button"
-                  onClick={() => handleSectionChange(section.id)}
-                  className={`interview__nav-item ${
-                    isActive ? "interview__nav-item--active" : ""
-                  }`}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {renderSectionIcon(section.id)}
-                  <span>{section.label}</span>
-                </button>
-              );
-            })}
-          </nav>
+          <div className="interview__nav-top">
+            <button
+              type="button"
+              className="interview__back-btn"
+              onClick={() => navigate("/")}
+            >
+              <svg
+                className="interview__back-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+              <span>Back to Home</span>
+            </button>
+
+            <span className="interview__sidebar-label">Sections</span>
+            <nav className="interview__nav-list">
+              {SECTIONS.map((section) => {
+                const isActive = activeSection === section.id;
+                return (
+                  <button
+                    key={section.id}
+                    type="button"
+                    onClick={() => handleSectionChange(section.id)}
+                    className={`interview__nav-item ${
+                      isActive ? "interview__nav-item--active" : ""
+                    }`}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {renderSectionIcon(section.id)}
+                    <span>{section.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div className="interview__nav-footer">
+            <button
+              type="button"
+              className="interview__pdf-btn"
+              disabled={loading}
+              onClick={() => getResumePdf(report?._id || interviewId)}
+            >
+              <svg
+                className="interview__pdf-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="M12 18v-6" />
+                <path d="M9 15l3 3 3-3" />
+              </svg>
+              <span>
+                {loading ? "Generating PDF..." : "Download Resume PDF"}
+              </span>
+            </button>
+          </div>
         </aside>
 
         {/* Center Main Content */}
